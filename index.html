@@ -1,0 +1,75 @@
+<!DOCTYPE html>>
+<html lang="ko">
+	<head>
+		<title>Computer Graphics Plane Simulator</title>
+		<meta charset="UTF-8">
+
+		<style>
+			#gameOver {
+				display: none;              /* 평소에는 숨김 */
+				margin-top: 10px;
+				padding: 12px 20px;
+				background: #3a1d1d;
+				border: 1px solid #8a3a3a;
+				text-align: center;
+				color: #e4e7eb;
+			}
+			#gameOver strong { font-size: 20px; color: #ff8a80; margin-right: 10px; }
+			#gameOver.clear { background: #1d3a24; border-color: #3a8a4f; }
+			#gameOver.clear strong { color: #8aff9e; }
+			
+			#restartButton {
+				margin-left: 14px;
+				padding: 6px 18px;
+				font-size: 15px;
+				cursor: pointer;
+			}
+
+			#hud {
+				width: 1280px;
+				box-sizing: border-box;
+				margin-top: 6px;
+				padding: 6px 10px;
+				background: #20252c;
+				color: #e4e7eb;
+				font-family: Consolas, monospace;
+				font-size: 14px;
+			}
+  
+			.help { margin-top: 10px; font-size: 14px; color: #aab2bd; }
+  
+			kbd {
+				background: #2b3139;
+				border: 1px solid #4a525d;
+				border-radius: 3px;
+				padding: 1px 6px;
+				font-family: Consolas, monospace;
+			}
+		</style>
+	</head>
+
+	<body>
+		<canvas id="glCanvas" width="1280" height="720" tabindex="0"></canvas>
+
+		<div id="hud"></div>
+
+		<div id="gameOver">
+			<strong id="resultTitle">GAME OVER</strong>
+			<span id="gameOverReason"></span>
+			<button id="restartButton">다시하기</button>
+  	</div>
+
+		<div class="help">
+			<kbd>W</kbd>/<kbd>S</kbd> 기수 위/아래 &nbsp;
+			<kbd>A</kbd>/<kbd>D</kbd> 좌/우 기울여 선회 &nbsp;
+			<kbd>Enter</kbd> 레이저 발사 &nbsp;
+			<kbd>1</kbd> 후방 추적 <kbd>2</kbd> 조종석 <kbd>3</kbd> 관제탑  (<kbd>C</kbd> 순환)
+		</div>
+		
+		<script src="./lib/gl-matrix-min.js"></script>
+		<script src="./js/geometry.js"></script>
+		<script src="./js/shaders.js"></script>
+		<script src="./js/textures.js"></script>
+		<script src="./js/main.js"></script>
+	</body>
+</html>
